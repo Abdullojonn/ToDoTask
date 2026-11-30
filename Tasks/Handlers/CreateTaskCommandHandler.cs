@@ -4,9 +4,9 @@ namespace ToDoApp.Tasks.Handlers;
 
 public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurrentUserContext userContext)
 {
-    public async Task<TaskResponse> HandleCommand(CreateTaskCommand createTaAskCommand)
+    public async Task<TaskResponse> HandleCommand(CreateTaskCommand createTaskCommand)
     {
-        string title = createTaAskCommand.Title.Trim();
+        string title = createTaskCommand.Title.Trim();
 
         if(string.IsNullOrWhiteSpace(title) || title.Length > 200)
         {
@@ -18,7 +18,7 @@ public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurr
         task.CreatedAt = DateTime.Now;
         task.UserId = userContext.GetRequiredUserId();
 
-        DateTime deadline = createTaAskCommand.DeadLine;
+        DateTime deadline = createTaskCommand.DeadLine;
 
         if(deadline < DateTime.Now)
         {

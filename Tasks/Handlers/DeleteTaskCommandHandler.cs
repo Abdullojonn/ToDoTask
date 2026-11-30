@@ -18,7 +18,7 @@ public class DeleteTaskCommandHandler(ITaskStorage taskStorage, ICurrentUserCont
             throw new ArgumentException($"Задача с id {id} не принадлежит пользователю {userContext.GetRequiredUserId()}");
         }
 
-        bool result = await taskStorage.RemoveTaskAsync(task.Id);
+        bool result = await taskStorage.RemoveTaskAsync(task);
 
         if (result)
         {

@@ -10,9 +10,7 @@ public interface ITaskStorage
 
     Task SaveTaskAsync(TodoTask task);
 
-    Task<bool> RemoveTaskAsync(int id);
-
-    Task<bool> DoneAsync(int id);
+    Task<bool> RemoveTaskAsync(TodoTask task);
 
     Task<List<TodoTask>> FindTaskAsync(string title, int userId);
 

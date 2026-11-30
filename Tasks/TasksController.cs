@@ -13,7 +13,8 @@ public class TasksController(
     DeleteTaskCommandHandler deleteTaskCommandHandler,
     DoneTaskCommandHandler doneTaskCommandHandler,
     SearchTasksCommandHandler searchTasksCommandHandler,
-    SearchOverdueTasksCommandHandler searchOverdueTasksCommandHandler) : ControllerBase
+    SearchOverdueTasksCommandHandler searchOverdueTasksCommandHandler,
+    EditTaskCommandHandler editTaskCommandHandler) : ControllerBase
 {
     [HttpPost("create")]
     public async Task<ActionResult<TaskResponse>> Create([FromBody] CreateTaskCommand command)
@@ -56,11 +57,7 @@ public class TasksController(
     {
         try
         {
-            bool delete = await deleteTaskCommandHandler.DeleteTask(id);
-            if (!delete)
-            {
-                return NotFound();
-            }
+            await deleteTaskCommandHandler.DeleteTask(id);
             
             return Ok();
         }
@@ -79,12 +76,8 @@ public class TasksController(
     {
         try
         {
-            bool done = await doneTaskCommandHandler.DoneTask(id);
-            if (!done)
-            {
-                return NotFound();
-            }
-            
+            await doneTaskCommandHandler.DoneTask(id);
+
             return Ok();
         }
         catch (ArgumentException exception)
@@ -124,6 +117,25 @@ public class TasksController(
             var found = await searchOverdueTasksCommandHandler.HandleCommand(DateTime.Now);
 
             return Ok(found);
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new { error = exception.Message });
+        }
+    }
+    
+    [HttpPut("edit/{id}")]
+    public async Task<ActionResult> Edit(int id, [FromBody]EditTaskCommand editTask)
+    {
+        try
+        {
+            await editTaskCommandHandler.EditTask(id, editTask);
+
+            return Ok();
         }
         catch (ArgumentException exception)
         {

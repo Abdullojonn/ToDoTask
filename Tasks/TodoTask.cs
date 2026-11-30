@@ -13,6 +13,4 @@ public class TodoTask
     public bool Done { get; set; }
 
     public int UserId { get; set;}
-
-    public int Usersf;
 }
