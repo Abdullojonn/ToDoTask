@@ -57,7 +57,6 @@ string connectionString = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilde
 }.ToString();
 
 services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
-services.AddSingleton(new Database(connectionString));
 services.AddSingleton<Logger>();
 
 services.AddScoped<ITaskStorage, EfTaskStorage>();
@@ -95,12 +94,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 var app = builder.Build();
-
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await db.Database.EnsureCreatedAsync();
-}
 
 app.UseSwagger();
 app.UseSwaggerUI();
