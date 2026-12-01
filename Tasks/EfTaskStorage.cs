@@ -52,8 +52,8 @@ public class EfTaskStorage(AppDbContext context) : ITaskStorage
     {
         return await context.Tasks
             .Where(task => task.UserId == userId
-            && !task.Done
-            && task.DeadLine < now)
+                && !task.Done
+                && task.DeadLine < now)
             .ToListAsync();
     }
 }
