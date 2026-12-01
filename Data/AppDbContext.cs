@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ToDoApp.Tasks;
 using ToDoApp.Users;
+using ToDoApp.Projects;
 
 namespace ToDoApp.Data;
 
@@ -19,6 +20,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         modelBuilder.Entity<TodoTask>().ToTable("tasks");
         modelBuilder.Entity<TodoTask>().Property(task => task.Title).IsRequired();
-        
+
+
+        modelBuilder.Entity<Project>().ToTable("projects");
+
     }
 }
