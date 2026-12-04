@@ -12,14 +12,46 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>().ToTable("users");
+    
+    modelBuilder.Entity<User>().ToTable("users");
         
-        modelBuilder.Entity<User>().Property(user => user.Name).IsRequired();
-        modelBuilder.Entity<User>().Property(user => user.Password).IsRequired();
-        modelBuilder.Entity<User>().HasIndex(user => user.Name).IsUnique();
+        modelBuilder.Entity<User>()
+            .Property(user => user.Name)
+            .IsRequired();
 
-        modelBuilder.Entity<TodoTask>().ToTable("tasks");
-        modelBuilder.Entity<TodoTask>().Property(task => task.Title).IsRequired();
+        modelBuilder.Entity<User>()
+            .Property(user => user.Password)
+            .IsRequired();
+
+        modelBuilder.Entity<User>()
+            .Property(user => user.LastName)
+            .IsRequired();
+
+        modelBuilder.Entity<User>()
+            .HasIndex(user => user.Name)
+            .IsUnique();
+
+        modelBuilder.Entity<User>()
+            .Property(user => user.Role)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .HasDefaultValue(UserRole.SimpleUser);
+
+
+
+    modelBuilder.Entity<TodoTask>().ToTable("tasks");
+
+        modelBuilder.Entity<TodoTask>()
+            .Property(task => task.Title)
+            .IsRequired();
+
+        modelBuilder.Entity<TodoTask>()
+            .Property(task => task.DeadLine)
+            .IsRequired();
+
+        modelBuilder.Entity<TodoTask>()
+            .Property(task => task.Description)
+            .HasMaxLength(1000);
 
 
         modelBuilder.Entity<Project>().ToTable("projects");

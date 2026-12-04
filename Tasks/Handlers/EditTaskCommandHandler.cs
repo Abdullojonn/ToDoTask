@@ -32,9 +32,17 @@ public class EditTaskCommandHandler(ITaskStorage taskStorage, ICurrentUserContex
             throw new ArgumentException("Дедлайн не может быть в прошлом");
         }
 
+        string? description = editTaskCommand.Description?.Trim();
+
+        if (description != null && description.Length > 200)
+        {
+            throw new ArgumentException("Описание задачи не может быть длиннее 200 символов");
+        }
+
         task.Title = title;
         task.DeadLine = deadline;
         task.Done = editTaskCommand.Done;
+        task.Description = description;
 
         logger.LogInfo($"Изменена задача {task.Id} от пользователья {currentUserContext.GetRequiredUserId()}");
 

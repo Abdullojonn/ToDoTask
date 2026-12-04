@@ -10,7 +10,8 @@ public static class TaskMapping
             Title = task.Title,
             Done = task.Done,
             CreatedAt = task.CreatedAt,
-            DeadLine = task.DeadLine
+            DeadLine = task.DeadLine,
+            Description = task.Description
         };
     }
 }

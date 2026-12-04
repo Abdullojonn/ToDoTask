@@ -13,10 +13,18 @@ public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurr
             throw new ArgumentException("Название задачи должно содержать от 1 до 200 символов");
         }
 
+        string? description = createTaskCommand.Description?.Trim();
+
+        if (description != null && description.Length > 200)
+        {
+            throw new ArgumentException("Описание задачи не может быть длиннее 200 символов");
+        }
+
         TodoTask task = new TodoTask();
         task.Title = title;
         task.CreatedAt = DateTime.Now;
         task.UserId = userContext.GetRequiredUserId();
+        task.Description = description;
 
         DateTime deadline = createTaskCommand.DeadLine;
 
@@ -34,5 +42,6 @@ public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurr
         {
             Id = task.Id
         };
+        
     }
 }

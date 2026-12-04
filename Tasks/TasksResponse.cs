@@ -7,4 +7,5 @@ public class TaskResponse
     public bool Done { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime DeadLine { get; set; }
+    public string? Description { get; set; }
 }

@@ -50,6 +50,10 @@ namespace ToDoApp.Data.Migrations
                     b.Property<DateTime>("DeadLine")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("Done")
                         .HasColumnType("INTEGER");
 
@@ -84,6 +88,13 @@ namespace ToDoApp.Data.Migrations
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("SimpleUser");
 
                     b.HasKey("Id");
 

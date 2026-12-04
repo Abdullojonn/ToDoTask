@@ -1,8 +1,7 @@
 using ToDoApp.Tasks;
-
 namespace ToDoApp.Users;
 
-public class User
+public class User()
 {
     public int Id { get; set; }
 
@@ -11,6 +10,8 @@ public class User
     public string LastName { get; set; } = "";
 
     public string Password { get; set; } = "";
+
+    public UserRole Role { get; set; } = UserRole.SimpleUser;
 
 
     // Navigation property
