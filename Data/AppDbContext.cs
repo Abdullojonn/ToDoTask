@@ -62,5 +62,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         modelBuilder.Entity<Project>().ToTable("projects");
 
+        modelBuilder.Entity<Project>()
+            .HasMany(project => project.Tasks)
+            .WithOne(task => task.Project)
+            .HasForeignKey(task => task.ProjectId)
+            .OnDelete(DeleteBehavior.Restrict);
+
     }
 }

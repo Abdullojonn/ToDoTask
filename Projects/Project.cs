@@ -1,4 +1,7 @@
-﻿namespace ToDoApp.Projects;
+﻿using ToDoApp.Tasks;
+using ToDoApp.Users;
+
+namespace ToDoApp.Projects;
 
 public class Project
 {
@@ -9,4 +12,10 @@ public class Project
     public string? Description { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+
+    // Navigation properties
+    public List<TodoTask> Tasks { get; set; } = new();
+
+    // public List<User> Users { get; set; } = new();
 }
