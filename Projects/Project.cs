@@ -13,9 +13,8 @@ public class Project
 
     public DateTime CreatedAt { get; set; }
 
-
     // Navigation properties
     public List<TodoTask> Tasks { get; set; } = new();
 
-    // public List<User> Users { get; set; } = new();
+    public List<ProjectsToUsers> Users { get; set; } = new();
 }

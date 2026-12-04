@@ -1,3 +1,4 @@
+using ToDoApp.Projects;
 using ToDoApp.Tasks;
 namespace ToDoApp.Users;
 
@@ -16,4 +17,7 @@ public class User()
 
     // Navigation property
     public List<TodoTask> Tasks { get; set; } = new();
+
+    public List<ProjectsToUsers> Projects { get; set; } = new();
+
 }

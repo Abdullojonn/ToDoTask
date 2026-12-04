@@ -38,6 +38,27 @@ namespace ToDoApp.Data.Migrations
                     b.ToTable("projects", (string)null);
                 });
 
+            modelBuilder.Entity("ToDoApp.Projects.ProjectsToUsers", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("projects_to_users", (string)null);
+                });
+
             modelBuilder.Entity("ToDoApp.Tasks.TodoTask", b =>
                 {
                     b.Property<int>("Id")
@@ -109,6 +130,25 @@ namespace ToDoApp.Data.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("ToDoApp.Projects.ProjectsToUsers", b =>
+                {
+                    b.HasOne("ToDoApp.Projects.Project", "Project")
+                        .WithMany("Users")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ToDoApp.Users.User", "User")
+                        .WithMany("Projects")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("ToDoApp.Tasks.TodoTask", b =>
                 {
                     b.HasOne("ToDoApp.Projects.Project", "Project")
@@ -130,10 +170,14 @@ namespace ToDoApp.Data.Migrations
             modelBuilder.Entity("ToDoApp.Projects.Project", b =>
                 {
                     b.Navigation("Tasks");
+
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("ToDoApp.Users.User", b =>
                 {
+                    b.Navigation("Projects");
+
                     b.Navigation("Tasks");
                 });
 #pragma warning restore 612, 618

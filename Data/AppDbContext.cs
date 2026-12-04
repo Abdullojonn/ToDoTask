@@ -12,9 +12,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-    
-    modelBuilder.Entity<User>().ToTable("users");
-        
+
+        modelBuilder.Entity<User>().ToTable("users");
+
         modelBuilder.Entity<User>()
             .Property(user => user.Name)
             .IsRequired();
@@ -39,7 +39,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
 
 
-    modelBuilder.Entity<TodoTask>().ToTable("tasks");
+        modelBuilder.Entity<TodoTask>().ToTable("tasks");
 
         modelBuilder.Entity<TodoTask>()
             .Property(task => task.Title)
@@ -67,6 +67,19 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .WithOne(task => task.Project)
             .HasForeignKey(task => task.ProjectId)
             .OnDelete(DeleteBehavior.Restrict);
+
+
+        modelBuilder.Entity<ProjectsToUsers>().ToTable("projects_to_users");
+
+        modelBuilder.Entity<ProjectsToUsers>()
+            .HasOne(ptu => ptu.Project)
+            .WithMany(project => project.Users)
+            .HasForeignKey(ptu => ptu.ProjectId);
+
+        modelBuilder.Entity<ProjectsToUsers>()
+            .HasOne(ptu => ptu.User)
+            .WithMany(user => user.Projects)
+            .HasForeignKey(ptu => ptu.UserId);
 
     }
 }
