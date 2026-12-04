@@ -15,5 +15,5 @@ public class User()
 
 
     // Navigation property
-    public List<TodoTask> Tasks { get; set; } = null!;
+    public List<TodoTask> Tasks { get; set; } = new();
 }

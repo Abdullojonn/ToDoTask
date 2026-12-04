@@ -53,6 +53,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .Property(task => task.Description)
             .HasMaxLength(1000);
 
+        modelBuilder.Entity<TodoTask>()
+            .HasOne(task => task.User)
+            .WithMany(user => user.Tasks)
+            .HasForeignKey(task => task.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
 
         modelBuilder.Entity<Project>().ToTable("projects");
 

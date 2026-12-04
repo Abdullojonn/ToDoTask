@@ -106,11 +106,13 @@ namespace ToDoApp.Data.Migrations
 
             modelBuilder.Entity("ToDoApp.Tasks.TodoTask", b =>
                 {
-                    b.HasOne("ToDoApp.Users.User", null)
+                    b.HasOne("ToDoApp.Users.User", "User")
                         .WithMany("Tasks")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ToDoApp.Users.User", b =>

@@ -1,4 +1,5 @@
 ﻿namespace ToDoApp.Tasks;
+using ToDoApp.Users;
 
 public class TodoTask
 {
@@ -14,4 +15,6 @@ public class TodoTask
 
     public int UserId { get; set;}
     public string? Description { get; set; }
+
+    public User User { get; set; } = null!;
 }
