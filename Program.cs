@@ -10,6 +10,9 @@ using ToDoApp.Tasks.Handlers;
 using ToDoApp.Users.Handlers;
 using ToDoApp.Users.IdAcess;
 using ToDoApp.Users;
+using ToDoApp.Projects;
+using ToDoApp.Projects.Handlers;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,9 +63,8 @@ services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionStrin
 services.AddSingleton<Logger>();
 
 services.AddScoped<ITaskStorage, EfTaskStorage>();
-
-
-services.AddTransient<IUserStorage, UserStorage>();
+services.AddScoped<IProjectStorage, EfProjectStorage>();
+services.AddScoped<IUserStorage, UserStorage>();
 
 services.AddTransient<RegisterUserCommandHandler>();
 services.AddTransient<CreateTaskCommandHandler>();
@@ -73,6 +75,9 @@ services.AddTransient<LoginUserCommandHandler>();
 services.AddTransient<SearchTasksCommandHandler>();
 services.AddTransient<SearchOverdueTasksCommandHandler>();
 services.AddTransient<EditTaskCommandHandler>();
+services.AddTransient<CreateProjectCommandHandler>();
+services.AddTransient<GetProjectByIdCommandHandler>();
+services.AddTransient<GetProjectsCommandHandler>();
 
 // Scoped!
 services.AddHttpContextAccessor();

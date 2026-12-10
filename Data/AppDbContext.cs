@@ -9,7 +9,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<TodoTask> Tasks => Set<TodoTask>();
-
+    public DbSet<Project> Projects => Set<Project>();
+    public DbSet<ProjectsToUsers> ProjectsToUsers => Set<ProjectsToUsers>();
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
 
@@ -58,6 +60,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .WithMany(user => user.Tasks)
             .HasForeignKey(task => task.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+
 
 
         modelBuilder.Entity<Project>().ToTable("projects");
