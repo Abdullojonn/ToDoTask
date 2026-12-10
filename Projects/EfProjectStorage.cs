@@ -47,4 +47,10 @@ public class EfProjectStorage(AppDbContext context) : IProjectStorage
         context.Projects.Update(project);
         await context.SaveChangesAsync();
     }
+
+    public async Task<bool> HasTaskAsync(int projectid)
+    {
+        return await context.Tasks
+            .AnyAsync(task => task.ProjectId == projectid);
+    }
 }

@@ -78,6 +78,8 @@ services.AddTransient<EditTaskCommandHandler>();
 services.AddTransient<CreateProjectCommandHandler>();
 services.AddTransient<GetProjectByIdCommandHandler>();
 services.AddTransient<GetProjectsCommandHandler>();
+services.AddTransient<EditProjectCommandHandler>();
+services.AddTransient<DeleteProjectCommandHandler>();
 
 // Scoped!
 services.AddHttpContextAccessor();

@@ -12,7 +12,9 @@ namespace ToDoApp.Projects;
 public class ProjectsController(
     CreateProjectCommandHandler createProjectCommandHandler, 
     GetProjectByIdCommandHandler getProjectByIdCommandHandler,
-    GetProjectsCommandHandler getProjectsCommandHandler) : ControllerBase
+    GetProjectsCommandHandler getProjectsCommandHandler, 
+    EditProjectCommandHandler editProjectCommandHandler,
+    DeleteProjectCommandHandler deleteProjectCommandHandler) : ControllerBase
 {
     [HttpPost("create")]
     public async Task<ActionResult<ProjectResponse>> Create([FromBody] CreateProjectCommand command)
@@ -67,4 +69,41 @@ public class ProjectsController(
             return Conflict(new { error = exception.Message});
         }
     }
+
+    [HttpPut("edit/{id}")]
+    public async Task<ActionResult> Edit(int id, [FromBody] EditProjectCommand command)
+    {
+        try
+        {
+            await editProjectCommandHandler.HandleCommand(id, command);
+            return Ok();
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new { error = exception.Message});
+        }
+    }
+
+    [HttpDelete("delete/{id}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        try
+        {
+            await deleteProjectCommandHandler.HandleCommand(id);
+            return Ok();
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new { error = exception.Message});
+        }
+    }
+
 }

@@ -15,4 +15,5 @@ public interface IProjectStorage
 
     Task<List<Project>> LoadProjectByUserIdAsync(int userId);
     Task EditProjectAsync(Project project);
+    Task<bool> HasTaskAsync(int projectId);
 }
