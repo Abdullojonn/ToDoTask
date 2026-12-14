@@ -82,6 +82,7 @@ services.AddTransient<EditProjectCommandHandler>();
 services.AddTransient<DeleteProjectCommandHandler>();
 services.AddTransient<AddUserToProjectCommandHandler>();
 services.AddTransient<RemoveUserFromProjectCommandHandler>();
+services.AddTransient<GetMyProjectsCommandHandler>();
 
 // Scoped!
 services.AddHttpContextAccessor();

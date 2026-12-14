@@ -1,6 +1,6 @@
 namespace ToDoApp.Projects.Handlers;
 
-public class GetProjectsCommandHandler(IProjectStorage projectStorage, Logger logger)
+public class GetProjectsCommandHandler(IProjectStorage projectStorage)
 {
     public async Task<List<ProjectResponse>> GetProjectsAsync()
     {

@@ -16,9 +16,11 @@ public class ProjectsController(
     EditProjectCommandHandler editProjectCommandHandler,
     DeleteProjectCommandHandler deleteProjectCommandHandler,
     AddUserToProjectCommandHandler addUserToProjectCommandHandler,
-    RemoveUserFromProjectCommandHandler removeUserFromProjectCommandHandler
+    RemoveUserFromProjectCommandHandler removeUserFromProjectCommandHandler,
+    GetMyProjectsCommandHandler getMyProjectsCommandHandler
     ) : ControllerBase
 {
+    [Authorize(Roles = "Admin")]
     [HttpPost("create")]
     public async Task<ActionResult<ProjectResponse>> Create([FromBody] CreateProjectCommand command)
     {
@@ -37,6 +39,7 @@ public class ProjectsController(
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet("get")]
     public async Task<ActionResult<List<ProjectResponse>>> Get()
     {
@@ -55,6 +58,7 @@ public class ProjectsController(
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet("get/{id}")]
     public async Task<ActionResult<ProjectResponse>> GetById(int id)
     {
@@ -73,6 +77,7 @@ public class ProjectsController(
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("edit/{id}")]
     public async Task<ActionResult> Edit(int id, [FromBody] EditProjectCommand command)
     {
@@ -91,6 +96,7 @@ public class ProjectsController(
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("delete/{id}")]
     public async Task<ActionResult> Delete(int id)
     {
@@ -109,6 +115,7 @@ public class ProjectsController(
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("{projectId}/users/{userId}")]
     public async Task<ActionResult> AddUserToProject(int projectId, int userId)
     {
@@ -127,6 +134,7 @@ public class ProjectsController(
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{projectId}/users/{userId}")]
     public async Task<ActionResult> RemoveUserFromProject(int projectId, int userId)
     {
@@ -145,4 +153,21 @@ public class ProjectsController(
         }
     }
 
+    [HttpGet("my-projects")]
+    public async Task<ActionResult<List<ProjectResponse>>> GetMyProjects()
+    {
+        try
+        {
+            var response = await getMyProjectsCommandHandler.GetMyProjectsAsync();
+            return Ok(response);
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new { error = exception.Message});
+        }
+    }
 }
