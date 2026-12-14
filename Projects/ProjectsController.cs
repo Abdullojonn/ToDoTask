@@ -14,7 +14,10 @@ public class ProjectsController(
     GetProjectByIdCommandHandler getProjectByIdCommandHandler,
     GetProjectsCommandHandler getProjectsCommandHandler, 
     EditProjectCommandHandler editProjectCommandHandler,
-    DeleteProjectCommandHandler deleteProjectCommandHandler) : ControllerBase
+    DeleteProjectCommandHandler deleteProjectCommandHandler,
+    AddUserToProjectCommandHandler addUserToProjectCommandHandler,
+    RemoveUserFromProjectCommandHandler removeUserFromProjectCommandHandler
+    ) : ControllerBase
 {
     [HttpPost("create")]
     public async Task<ActionResult<ProjectResponse>> Create([FromBody] CreateProjectCommand command)
@@ -94,6 +97,42 @@ public class ProjectsController(
         try
         {
             await deleteProjectCommandHandler.HandleCommand(id);
+            return Ok();
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new { error = exception.Message});
+        }
+    }
+
+    [HttpPost("{projectId}/users/{userId}")]
+    public async Task<ActionResult> AddUserToProject(int projectId, int userId)
+    {
+        try
+        {
+            await addUserToProjectCommandHandler.HandleCommand(projectId, userId);
+            return Ok();
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (InvalidOperationException exception)
+        {
+            return Conflict(new { error = exception.Message});
+        }
+    }
+
+    [HttpDelete("{projectId}/users/{userId}")]
+    public async Task<ActionResult> RemoveUserFromProject(int projectId, int userId)
+    {
+        try
+        {
+            await removeUserFromProjectCommandHandler.HandleCommand(projectId, userId);
             return Ok();
         }
         catch (ArgumentException exception)

@@ -20,4 +20,12 @@ public class UserStorage(AppDbContext context) : IUserStorage
 
         return user;
     }
+    
+    public async Task<User?> FindUserByIdAsync(int id)
+    {
+        var user = await context.Users.Where(u => u.Id == id).SingleOrDefaultAsync();
+
+        return user;
+    }
+
 }

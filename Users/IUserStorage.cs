@@ -5,4 +5,5 @@ public interface IUserStorage
 {
     Task SaveUserAsync(User user);
     Task<User?> FindUserByNameAsync(string name);
+    Task<User?> FindUserByIdAsync(int id);
 }
