@@ -11,7 +11,8 @@ public static class TaskMapping
             Done = task.Done,
             CreatedAt = task.CreatedAt,
             DeadLine = task.DeadLine,
-            Description = task.Description
+            Description = task.Description,
+            ProjectId = task.ProjectId
         };
     }
 }

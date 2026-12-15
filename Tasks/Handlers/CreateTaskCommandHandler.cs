@@ -1,11 +1,13 @@
 ﻿using ToDoApp.Users.IdAcess;
-
+using ToDoApp.Projects;
 namespace ToDoApp.Tasks.Handlers;
 
-public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurrentUserContext userContext)
+public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurrentUserContext userContext, ProjectAccessChecker projectAccessChecker)
 {
     public async Task<TaskResponse> HandleCommand(CreateTaskCommand createTaskCommand)
     {
+        await projectAccessChecker.EnsureAccessAsync(createTaskCommand.ProjectId);
+
         string title = createTaskCommand.Title.Trim();
 
         if(string.IsNullOrWhiteSpace(title) || title.Length > 200)
@@ -25,6 +27,7 @@ public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurr
         task.CreatedAt = DateTime.Now;
         task.UserId = userContext.GetRequiredUserId();
         task.Description = description;
+        task.ProjectId = createTaskCommand.ProjectId;
 
         DateTime deadline = createTaskCommand.DeadLine;
 

@@ -8,4 +8,5 @@ public class TaskResponse
     public DateTime CreatedAt { get; set; }
     public DateTime DeadLine { get; set; }
     public string? Description { get; set; }
+    public int? ProjectId {get; set;}
 }

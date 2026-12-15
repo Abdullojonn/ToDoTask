@@ -9,6 +9,8 @@ public class CurrentUserContext(IHttpContextAccessor httpContextAccessor) : ICur
 
     private bool _isAuthenticated = httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
 
+    private bool _isAdmin = httpContextAccessor.HttpContext?.User?.IsInRole("Admin") ?? false;
+
     public int GetRequiredUserId()
     {
         if (!_isAuthenticated || string.IsNullOrEmpty(_userId))
@@ -17,5 +19,9 @@ public class CurrentUserContext(IHttpContextAccessor httpContextAccessor) : ICur
         }
 
         return int.Parse(_userId);
+    }
+    public bool IsAdmin()
+    {
+        return _isAdmin;
     }
 }

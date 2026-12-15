@@ -87,6 +87,7 @@ services.AddTransient<GetMyProjectsCommandHandler>();
 // Scoped!
 services.AddHttpContextAccessor();
 services.AddScoped<ICurrentUserContext, CurrentUserContext>();
+services.AddScoped<ProjectAccessChecker>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>

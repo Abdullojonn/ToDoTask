@@ -32,6 +32,10 @@ public class TasksController(
         {
             return Conflict(new { error = exception.Message });
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new {error = exception.Message});
+        }
     }
 
     [HttpGet("get")]
