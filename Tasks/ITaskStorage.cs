@@ -12,11 +12,11 @@ public interface ITaskStorage
 
     Task<bool> RemoveTaskAsync(TodoTask task);
 
-    Task<List<TodoTask>> FindTaskAsync(string title, int userId);
+    Task<List<TodoTask>> FindTaskAsync(string title, int projectId);
 
     Task<List<TodoTask>> LoadTaskByUserIdAsync(int userId);
 
-    Task<List<TodoTask>> SearchByDeadLineAsync(int userId, DateTime now);
-    
+    Task<List<TodoTask>> SearchByDeadLineAsync(int projectId, DateTime now);
+
     Task<List<TodoTask>> LoadTaskByProjectIdAsync(int projectId);
 }

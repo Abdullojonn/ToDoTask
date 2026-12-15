@@ -107,11 +107,11 @@ public class TasksController(
     }
 
     [HttpGet("search")]
-    public async Task<ActionResult> Search(string title)
+    public async Task<ActionResult> Search(string title, int projectId)
     {
         try
         {
-            var found = await searchTasksCommandHandler.HandleCommand(title);
+            var found = await searchTasksCommandHandler.HandleCommand(title, projectId);
 
             return Ok(found);
         }
@@ -122,15 +122,19 @@ public class TasksController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message });
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode( 403, new { error = exception.Message });
         }
     }
 
     [HttpGet("overdue")]
-    public async Task<ActionResult> Overdue()
+    public async Task<ActionResult> Overdue(int projectId)
     {
         try
         {
-            var found = await searchOverdueTasksCommandHandler.HandleCommand(DateTime.Now);
+            var found = await searchOverdueTasksCommandHandler.HandleCommand(DateTime.Now, projectId);
 
             return Ok(found);
         }
@@ -141,6 +145,10 @@ public class TasksController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message });
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
         }
     }
     

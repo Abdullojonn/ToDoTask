@@ -30,10 +30,10 @@ public class EfTaskStorage(AppDbContext context) : ITaskStorage
         return true;
     }
 
-    public async Task<List<TodoTask>> FindTaskAsync(string title, int userId)
+    public async Task<List<TodoTask>> FindTaskAsync(string title, int projectId)
     {
         var tasks = await context.Tasks
-            .Where(task => task.UserId == userId)
+            .Where(task => task.ProjectId == projectId)
             .Where(task => task.Title.Contains(title))
             .ToListAsync();
 
@@ -48,10 +48,10 @@ public class EfTaskStorage(AppDbContext context) : ITaskStorage
             .ToListAsync();
     }
 
-    public async Task<List<TodoTask>> SearchByDeadLineAsync(int userId, DateTime now)
+    public async Task<List<TodoTask>> SearchByDeadLineAsync(int projectId, DateTime now)
     {
         return await context.Tasks
-            .Where(task => task.UserId == userId
+            .Where(task => task.ProjectId == projectId
                 && !task.Done
                 && task.DeadLine < now)
             .ToListAsync();
