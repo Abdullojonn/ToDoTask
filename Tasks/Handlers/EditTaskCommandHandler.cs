@@ -1,9 +1,10 @@
 using ToDoApp.Data;
 using ToDoApp.Users.IdAcess;
+using ToDoApp.Projects;
 
 namespace ToDoApp.Tasks.Handlers;
 
-public class EditTaskCommandHandler(ITaskStorage taskStorage, ICurrentUserContext currentUserContext, Logger logger, AppDbContext appDbContext)
+public class EditTaskCommandHandler(ITaskStorage taskStorage, ICurrentUserContext currentUserContext, Logger logger, AppDbContext appDbContext, ProjectAccessChecker projectAccessChecker)
 {
     public async Task EditTask(int id, EditTaskCommand editTaskCommand)
     {
@@ -14,9 +15,14 @@ public class EditTaskCommandHandler(ITaskStorage taskStorage, ICurrentUserContex
             throw new ArgumentException($"Задача с id {id} не найдена");
         }
 
-        if(task.UserId != currentUserContext.GetRequiredUserId())
+        if(task.ProjectId == null && !currentUserContext.IsAdmin())
         {
-            throw new ArgumentException($"Задача с id {id} не принадлежит пользователю {currentUserContext.GetRequiredUserId()}");
+            throw new UnauthorizedAccessException("Недостаточно прав");
+        }
+
+        else if(task.ProjectId != null)
+        {
+            await projectAccessChecker.EnsureAccessAsync(task.ProjectId.Value);
         }
 
         string title = editTaskCommand.Title.Trim();

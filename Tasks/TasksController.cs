@@ -34,16 +34,16 @@ public class TasksController(
         }
         catch (UnauthorizedAccessException exception)
         {
-            return StatusCode(403, new {error = exception.Message});
+            return StatusCode(403, new { error = exception.Message });
         }
     }
 
-    [HttpGet("get")]
-    public async Task<ActionResult<List<TaskResponse>>> Get()
+    [HttpGet("get/{projectId}")]
+    public async Task<ActionResult<List<TaskResponse>>> Get(int projectId)
     {
         try
         {
-            var tasks = await getTasksCommandHandler.Get();
+            var tasks = await getTasksCommandHandler.Get(projectId);
             return Ok(tasks);
         }
         catch (ArgumentException exception)
@@ -53,6 +53,10 @@ public class TasksController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message });
+        }
+        catch (UnauthorizedAccessException excption)
+        {
+            return StatusCode(403, new { error = excption.Message });
         }
     }
 
@@ -73,6 +77,10 @@ public class TasksController(
         {
             return Conflict(new { error = exception.Message });
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
     }
 
     [HttpPatch("done/{id}")]
@@ -91,6 +99,10 @@ public class TasksController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message });
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
         }
     }
 
@@ -148,6 +160,10 @@ public class TasksController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message });
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
         }
     }
 }

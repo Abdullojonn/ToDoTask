@@ -17,4 +17,6 @@ public interface ITaskStorage
     Task<List<TodoTask>> LoadTaskByUserIdAsync(int userId);
 
     Task<List<TodoTask>> SearchByDeadLineAsync(int userId, DateTime now);
+    
+    Task<List<TodoTask>> LoadTaskByProjectIdAsync(int projectId);
 }

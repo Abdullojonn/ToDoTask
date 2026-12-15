@@ -56,4 +56,12 @@ public class EfTaskStorage(AppDbContext context) : ITaskStorage
                 && task.DeadLine < now)
             .ToListAsync();
     }
+
+    public async Task<List<TodoTask>> LoadTaskByProjectIdAsync(int projectId)
+    {
+        return await context.Tasks
+            .Where(task => task.ProjectId == projectId)
+            .OrderBy(task => task.Id)
+            .ToListAsync();
+    }
 }
