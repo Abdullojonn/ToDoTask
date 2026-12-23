@@ -1,0 +1,11 @@
+.projects { padding: 44px 0 }
+.projects ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 18px;
+}
+.projects li { padding: 24px; display: flex; flex-direction: column; overflow-wrap: anywhere }
+.projects li p { white-space: pre-wrap }
+.projects time { margin-top: auto; padding-top: 20px; font-size: 14px }

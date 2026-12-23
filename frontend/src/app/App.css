@@ -1,0 +1,28 @@
+header, .projects {
+  width: min(1060px, 90%);
+  margin: auto;
+}
+header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dde2ef;
+}
+header strong { font-size: 23px }
+header strong span {
+  display: inline-block;
+  background: #4847cc;
+  color: white;
+  border-radius: 10px;
+  width: 35px;
+  text-align: center;
+}
+header button { background: transparent; color: #4847cc }
+header button:hover { background: #e6e8fa }
+.panel {
+  background: white;
+  border: 1px solid #e0e5ef;
+  border-radius: 18px;
+  box-shadow: 0 8px 26px #17234308;
+}

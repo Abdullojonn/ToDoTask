@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# ToDo — React и TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Для локального запуска нужны Node.js 22.18+ и npm. Команды выполняйте из корня ToDoTask в двух терминалах.
 
-Currently, two official plugins are available:
+### 1. Запуск API
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Для работы с проектами нужна настроенная база SQLite и зарегистрированный пользователь. Подготовка базы описана в [README бэкенда](../backend/readme.md).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+cd backend
+dotnet run --launch-profile ToDoApp
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Запуск React
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+cd frontend
+npm ci
+npm run dev
 ```
+
+Откройте http://localhost:5173 или адрес из вывода Vite. При повторном запуске без изменения зависимостей достаточно `npm run dev` из папки frontend.
+
+### Адрес API
+
+Vite проксирует запросы `/api` на `http://localhost:5000`. Чтобы сменить сервер, создайте файл `frontend/.env.local` и укажите адрес без пути `/api`, например
+
+```dotenv
+BACKEND_URL=http://localhost:5080
+```
+
+Перезапустите Vite. При размещении сборки на веб-сервере настройте проксирование `/api` на этом сервере.
+
+### Проверка
+
+В папке frontend выполните `npm run lint` для проверки кода и `npm run build` для сборки в dist.
+
+## Структура фронтенда
+
+Код сгруппирован по предметным областям. Страницы собирают интерфейс из модулей, а модули используют общий HTTP-клиент.
+
+- `src/app` — корневой компонент, шапка и выбор страницы по состоянию сессии.
+- `src/pages` — страницы входа и списка проектов вместе с их стилями.
+- `src/features/auth` — вход, хранение токена в sessionStorage и управление сессией.
+- `src/features/projects` — типы, запросы и хук загрузки проектов.
+- `src/shared/api` — HTTP-клиент, ошибки и React-контекст. Хук `useApi()` возвращает клиент текущей сессии. Он добавляет префикс `/api/`, передаёт Bearer-токен и завершает сессию при 401.
+
+### Как расширять
+
+Создание и редактирование проекта добавляйте в `features/projects`. Для задач и участников заведите соседние модули `features/tasks` и `features/members`. В каждом модуле храните типы в `types.ts`, запросы в `api.ts`, а состояние и действия в хуках. Компоненты, которые нужны нескольким страницам, держите в соответствующем модуле.
+
+Будущая страница `pages/project/ProjectPage.tsx` сможет передавать один projectId в хуки задач и участников. Для задач используйте путь `tasks/get/{projectId}`, для добавления и удаления участников — `projects/{projectId}/users/{userId}` с методами POST и DELETE. Пример передачи клиента и отмены запроса при уходе со страницы есть в [useProjects](src/features/projects/useProjects.ts).
