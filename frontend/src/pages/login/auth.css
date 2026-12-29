@@ -1,0 +1,289 @@
+/*
+ * Экраны входа и регистрации.
+ *
+ * Макет задан в пикселях эталона 1586×992. Чтобы попасть в него точно и при
+ * этом масштабироваться на других экранах, вводится --u — длина одного
+ * «пиксела макета». Она берётся по меньшей из двух долей, поэтому страница
+ * никогда не выходит за окно и не даёт полосы прокрутки.
+ */
+.auth {
+  --u: min(calc(100vw / 1586), calc(100vh / 992));
+  --mint-bright: #50f5ac;
+  --deep: #0c3b31;
+  --btn: #005a3c;
+
+  display: grid;
+  grid-template-columns: 48.55% 51.45%;
+  height: 100%;
+  overflow: hidden;
+  font-size: calc(16 * var(--u));
+}
+
+/* У регистрации полей больше, поэтому её макет выше — и всё ужимается сильнее. */
+.auth.tall { --u: min(calc(100vw / 1586), calc(100vh / 1200)) }
+
+/* ══ Левая половина ══════════════════════════════════ */
+.auth .show {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 46% at 36% 40%, #18664f 0%, rgba(12, 59, 49, 0) 72%),
+    var(--deep);
+}
+
+.auth .logo {
+  position: absolute;
+  left: calc(72 * var(--u));
+  top: calc(58 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+}
+.auth .logo .mark {
+  display: grid;
+  place-items: center;
+  width: calc(66 * var(--u));
+  height: calc(66 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: var(--mint-bright);
+  color: var(--deep);
+}
+.auth .logo b {
+  color: #fff;
+  font-size: calc(50 * var(--u));
+  font-weight: 800;
+  letter-spacing: calc(-1 * var(--u));
+}
+
+/* ── Стопка карточек ────────────────────────────── */
+.auth .stack {
+  position: absolute;
+  left: calc(150 * var(--u));
+  top: calc(252 * var(--u));
+  width: calc(405 * var(--u));
+  height: calc(330 * var(--u));
+}
+.auth .stack .back {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(26 * var(--u));
+  box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(0, 0, 0, .25);
+}
+.auth .stack .back.near {
+  background: #86d7b2;
+  transform: translate(calc(26 * var(--u)), calc(18 * var(--u))) rotate(5deg);
+}
+.auth .stack .back.far {
+  background: #3f8f71;
+  transform: translate(calc(50 * var(--u)), calc(32 * var(--u))) rotate(10deg);
+}
+
+.auth .preview {
+  position: absolute;
+  inset: 0;
+  padding: calc(28 * var(--u));
+  background: #fff;
+  color: var(--text);
+  border-radius: calc(26 * var(--u));
+  transform: rotate(-2deg);
+  box-shadow: 0 calc(24 * var(--u)) calc(54 * var(--u)) rgba(0, 0, 0, .3);
+}
+.auth .preview .top {
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(21 * var(--u));
+  font-weight: 700;
+}
+.auth .preview .top span { color: #0c7a52 }
+.auth .preview .bar {
+  height: calc(10 * var(--u));
+  margin: calc(14 * var(--u)) 0 calc(18 * var(--u));
+  border-radius: 99px;
+  background: #d8f0e4;
+}
+.auth .preview .bar i { display: block; height: 100%; border-radius: 99px; background: #1e7a57 }
+.auth .preview li {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  padding: calc(16 * var(--u)) 0;
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  border-top: 1px solid #eef2ef;
+}
+.auth .preview li:first-child { border-top: 0 }
+.auth .preview li i {
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  flex: none;
+  border-radius: calc(8 * var(--u));
+  border: calc(2 * var(--u)) solid #cdd6d1;
+}
+.auth .preview li.ok i { background: #1e7a57; border-color: #1e7a57; color: #fff }
+
+/* ── Нижний блок ────────────────────────────────── */
+.auth .pitch {
+  position: absolute;
+  left: calc(72 * var(--u));
+  top: 64.5%;
+  right: calc(60 * var(--u));
+}
+.auth .pitch h2 {
+  color: #fff;
+  font-size: calc(60 * var(--u));
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: calc(-1.5 * var(--u));
+}
+.auth .pitch p {
+  max-width: calc(620 * var(--u));
+  margin-top: calc(22 * var(--u));
+  color: #e2f3ec;
+  font-size: calc(28 * var(--u));
+  line-height: 1.4;
+}
+
+/* ══ Правая половина ═════════════════════════════════ */
+.auth .form-side { background: #fff; overflow: hidden }
+
+.auth .box {
+  width: 79.5%;
+  margin-left: calc(84 * var(--u));
+  margin-top: calc(102 * var(--u));
+}
+
+.auth .box .mark {
+  display: grid;
+  place-items: center;
+  width: calc(104 * var(--u));
+  height: calc(104 * var(--u));
+  margin: 0 auto;
+  border-radius: calc(24 * var(--u));
+  background: var(--mint-bright);
+  color: var(--deep);
+}
+
+.auth .box h1 {
+  margin-top: calc(34 * var(--u));
+  color: #111;
+  font-size: calc(60 * var(--u));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: calc(-2 * var(--u));
+  text-align: center;
+}
+.auth .box .lede {
+  margin-top: calc(12 * var(--u));
+  color: #666;
+  font-size: calc(28 * var(--u));
+  line-height: 1.3;
+  text-align: center;
+}
+
+.auth form { margin-top: calc(45 * var(--u)) }
+
+.auth .box label {
+  display: block;
+  color: var(--text);
+  font-size: calc(20 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.auth .box label + label { margin-top: calc(32 * var(--u)) }
+
+/* Поле с иконкой внутри слева */
+.auth .inp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: calc(16 * var(--u));
+}
+.auth .inp > svg {
+  position: absolute;
+  left: calc(22 * var(--u));
+  color: #9aa5a0;
+  pointer-events: none;
+}
+.auth .inp input {
+  width: 100%;
+  height: calc(68 * var(--u));
+  padding: 0 calc(22 * var(--u)) 0 calc(62 * var(--u));
+  font-size: calc(23 * var(--u));
+  font-weight: 400;
+  color: var(--text);
+  background: #fff;
+  border: calc(1.5 * var(--u)) solid #b6b6b6;
+  border-radius: calc(14 * var(--u));
+  margin: 0;
+}
+.auth .inp input::placeholder { color: #9aa5a0 }
+.auth .inp input:hover { border-color: #8e9c95 }
+.auth .inp input:focus {
+  border-color: var(--btn);
+  box-shadow: 0 0 0 calc(3 * var(--u)) rgba(0, 90, 60, .14);
+}
+
+/* Строка «Запомнить меня» */
+.auth .remember {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(28 * var(--u));
+  margin-top: calc(36 * var(--u));
+  font-size: calc(22 * var(--u));
+}
+.auth .remember label {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+}
+.auth .remember input {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  margin: 0;
+  flex: none;
+  accent-color: var(--btn);
+  cursor: pointer;
+}
+
+.auth [role=alert] {
+  margin-top: calc(24 * var(--u));
+  font-size: calc(20 * var(--u));
+  gap: calc(10 * var(--u));
+}
+
+.auth .box .primary {
+  display: flex;
+  width: 100%;
+  height: calc(82 * var(--u));
+  margin-top: calc(46 * var(--u));
+  background: var(--btn);
+  border-radius: calc(14 * var(--u));
+  color: #fff;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+}
+.auth .box .primary:hover:not(:disabled) { background: #004a31 }
+
+.auth .switch {
+  margin-top: calc(41 * var(--u));
+  color: #666;
+  font-size: calc(24 * var(--u));
+  text-align: center;
+}
+.auth .switch a { color: var(--btn); font-weight: 700 }
+
+/* Узкое окно: тёмная половина уходит, форма занимает экран целиком */
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; --u: min(calc(100vw / 800), calc(100vh / 992)) }
+  .auth .show { display: none }
+  .auth .box { width: calc(100% - 64 * var(--u)); margin: calc(60 * var(--u)) auto 0 }
+  .auth .form-side { overflow-y: auto }
+}

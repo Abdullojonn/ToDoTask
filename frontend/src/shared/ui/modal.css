@@ -1,0 +1,58 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(21, 61, 50, .4);
+  animation: fade .15s both;
+}
+
+.modal {
+  width: min(440px, 100%);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  animation: pop .18s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 20px 0;
+}
+.modal-title { flex: 1; min-width: 0 }
+.modal-title h2 { font-size: 17px; font-weight: 700 }
+.modal-title p { margin-top: 4px; font-size: 12.5px; color: var(--text-2) }
+.modal .close { flex: none; margin: -4px -4px 0 0 }
+
+.modal .fields { display: grid; gap: 13px; padding: 18px 20px 0 }
+.modal .pad { padding: 16px 20px 0 }
+.confirm-text { padding: 12px 20px 0; color: var(--text-2); font-size: 13.5px }
+
+/* Прокручивается только список, шапка и поиск стоят на месте */
+.modal .scroll {
+  position: relative;
+  margin-top: 12px;
+  overflow-y: auto;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+}
+.modal .scroll .member-ph { margin: 0 20px 8px }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 18px 20px 20px;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(.98) }
+  to { opacity: 1; transform: translateY(0) scale(1) }
+}

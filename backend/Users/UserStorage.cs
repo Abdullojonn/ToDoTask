@@ -1,4 +1,4 @@
-using ToDoApp.Data;
+﻿using ToDoApp.Data;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -20,12 +20,19 @@ public class UserStorage(AppDbContext context) : IUserStorage
 
         return user;
     }
-    
+
     public async Task<User?> FindUserByIdAsync(int id)
     {
         var user = await context.Users.Where(u => u.Id == id).SingleOrDefaultAsync();
 
         return user;
+    }
+
+    public async Task<List<User>> LoadUsersAsync()
+    {
+        return await context.Users
+            .OrderBy(user => user.Name)
+            .ToListAsync();
     }
 
 }

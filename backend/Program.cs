@@ -83,11 +83,14 @@ services.AddTransient<DeleteProjectCommandHandler>();
 services.AddTransient<AddUserToProjectCommandHandler>();
 services.AddTransient<RemoveUserFromProjectCommandHandler>();
 services.AddTransient<GetMyProjectsCommandHandler>();
+services.AddTransient<GetProjectUsersCommandHandler>();
+services.AddTransient<GetUsersCommandHandler>();
 
 // Scoped!
 services.AddHttpContextAccessor();
 services.AddScoped<ICurrentUserContext, CurrentUserContext>();
 services.AddScoped<ProjectAccessChecker>();
+services.AddScoped<ProjectOwnerChecker>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>

@@ -1,4 +1,4 @@
-namespace ToDoApp.Projects;
+﻿namespace ToDoApp.Projects;
 
 public static class ProjectMapping
 {
@@ -10,6 +10,7 @@ public static class ProjectMapping
             Title = project.Title,
             Description = project.Description,
             CreatedAt = project.CreatedAt,
+            OwnerId = project.OwnerId,
         };
     }
 }

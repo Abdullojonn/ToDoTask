@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using ToDoApp.Tasks;
 using ToDoApp.Users;
 using ToDoApp.Projects;
@@ -64,6 +64,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
 
         modelBuilder.Entity<Project>().ToTable("projects");
+
+        modelBuilder.Entity<Project>()
+            .HasOne(project => project.Owner)
+            .WithMany()
+            .HasForeignKey(project => project.OwnerId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<Project>()
             .HasMany(project => project.Tasks)

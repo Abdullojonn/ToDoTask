@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using ToDoApp.Tasks;
 using ToDoApp.Users;
 using ToDoApp.Data;
@@ -89,5 +89,14 @@ public class EfProjectStorage(AppDbContext context) : IProjectStorage
         await context.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<List<User>> LoadProjectUsersAsync(int projectId)
+    {
+        return await context.ProjectsToUsers
+            .Where(link => link.ProjectId == projectId)
+            .Select(link => link.User)
+            .OrderBy(user => user.Name)
+            .ToListAsync();
     }
 }

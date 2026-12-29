@@ -1,4 +1,4 @@
-namespace ToDoApp.Users.Handlers;
+﻿namespace ToDoApp.Users.Handlers;
 
 public class RegisterUserCommandHandler(IUserStorage userStorage, Logger logger)
 {
@@ -36,7 +36,9 @@ public class RegisterUserCommandHandler(IUserStorage userStorage, Logger logger)
         User user = new User{
             Name = name,
             Password = password,
-            LastName = lastName
+            // Колонка LastName помечена IsRequired(), поэтому пустую фамилию
+            // сохраняем как пустую строку, а не как null — иначе SQLite вернёт 500.
+            LastName = lastName ?? string.Empty
         };
 
         await userStorage.SaveUserAsync(user);

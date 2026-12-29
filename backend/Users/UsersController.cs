@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using ToDoApp.Users.Handlers;
 
 namespace ToDoApp.Users;
 
 [ApiController]
 [Route("api/users")]
-public class UsersController(RegisterUserCommandHandler registerUserCommandHandler, LoginUserCommandHandler loginUserCommandHandler)
+public class UsersController(
+    RegisterUserCommandHandler registerUserCommandHandler,
+    LoginUserCommandHandler loginUserCommandHandler,
+    GetUsersCommandHandler getUsersCommandHandler)
 : ControllerBase
 {
     [HttpPost("register")]
@@ -41,6 +45,21 @@ public class UsersController(RegisterUserCommandHandler registerUserCommandHandl
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message });
+        }
+    }
+
+    [Authorize]
+    [HttpGet("get")]
+    public async Task<ActionResult<List<UserResponse>>> Get()
+    {
+        try
+        {
+            var response = await getUsersCommandHandler.GetUsersAsync();
+            return Ok(response);
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
         }
     }
 }

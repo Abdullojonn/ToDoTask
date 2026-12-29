@@ -41,10 +41,7 @@ public class CreateTaskCommandHandler(ITaskStorage storage, Logger logger, ICurr
         await storage.SaveTaskAsync(task);
         logger.LogInfo($"Создана задача {task.Id} от пользователья {userContext.GetRequiredUserId()}");
 
-        return new TaskResponse
-        {
-            Id = task.Id
-        };
+        return task.MapToResponse();
         
     }
 }

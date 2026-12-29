@@ -13,7 +13,11 @@ public class Project
 
     public DateTime CreatedAt { get; set; }
 
+    public int OwnerId { get; set; }
+
     // Navigation properties
+    public User Owner { get; set; } = null!;
+
     public List<TodoTask> Tasks { get; set; } = new();
 
     public List<ProjectsToUsers> Users { get; set; } = new();

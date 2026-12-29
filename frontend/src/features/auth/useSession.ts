@@ -1,31 +1,32 @@
 import { useMemo, useState } from 'react'
 import { createClient } from '../../shared/api/client'
-import { tokenService } from './tokenService'
+import { sessionStorageService } from './tokenService'
+import type { Session } from './types'
 
 export function useSession() {
-  const [token, setToken] = useState(tokenService.get)
+  const [session, setSession] = useState(sessionStorageService.get)
   const [expired, setExpired] = useState(false)
 
-  function startSession(value: string) {
-    tokenService.save(value)
+  function startSession(value: Session, remember = true) {
+    sessionStorageService.save(value, remember)
     setExpired(false)
-    setToken(value)
+    setSession(value)
   }
 
   function logout() {
-    tokenService.clear()
-    setToken(null)
+    sessionStorageService.clear()
+    setSession(null)
   }
 
-  const api = useMemo(() => token ? createClient({
-    token,
+  const api = useMemo(() => session ? createClient({
+    token: session.token,
     onExpired() {
-      if (tokenService.get() !== token) return
-      tokenService.clear()
+      if (sessionStorageService.get()?.token !== session.token) return
+      sessionStorageService.clear()
       setExpired(true)
-      setToken(null)
+      setSession(null)
     },
-  }) : null, [token])
+  }) : null, [session])
 
-  return { api, expired, startSession, logout }
+  return { api, user: session?.user ?? null, expired, startSession, logout }
 }

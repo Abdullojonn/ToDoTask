@@ -1,0 +1,126 @@
+.project { max-width: 1180px }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.back:hover { color: var(--green); text-decoration: none }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 22px;
+  align-items: start;
+}
+.split .col { min-width: 0 }
+
+.toolbar { display: flex; gap: 10px; margin-bottom: 14px }
+.toolbar .field { flex: 1; max-width: 340px }
+
+/* ── Участники ────────────────────────────────────── */
+.members {
+  position: sticky;
+  top: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+
+.members-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.members-head h2 { font-size: 14.5px; font-weight: 700 }
+.members-head .count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.members-list { display: grid; gap: 2px }
+.members-list li,
+.pick-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.members-list li:first-child, .pick-list li:first-child { border-top: 0 }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mint-soft);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.members .who, .pick-list .who { flex: 1; min-width: 0 }
+.members .who b, .pick-list .who b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.members .who em, .pick-list .who em {
+  font-size: 11.5px;
+  font-style: normal;
+  color: var(--muted);
+}
+.members .tools { flex: none }
+
+.members-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 34px;
+  margin-top: 12px;
+  border-radius: 9px;
+  border: 1px dashed var(--border-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background .13s, border-color .13s, color .13s;
+}
+.members-add:hover { background: var(--mint-tint); border-color: var(--green); color: var(--green) }
+
+.members-note { display: grid; gap: 10px; justify-items: start }
+.member-ph { height: 40px; margin-bottom: 6px }
+
+/* Список кандидатов в модалке */
+.pick-list { padding: 0 20px }
+.pick-list li { gap: 10px }
+.pick-list .ghost { flex: none; height: 32px; padding: 0 12px; white-space: nowrap }
+.pick-empty { padding: 22px 20px; text-align: center; color: var(--muted); font-size: 13px }
+
+@media (max-width: 1080px) {
+  .split { grid-template-columns: minmax(0, 1fr) }
+  .members { position: static }
+}

@@ -1,4 +1,4 @@
-using ToDoApp.Tasks;
+﻿using ToDoApp.Tasks;
 using ToDoApp.Users;
 
 namespace ToDoApp.Projects;
@@ -19,4 +19,5 @@ public interface IProjectStorage
     Task<bool> DoesUserHaveAccessToProjectAsync(int projectId, int userId);
     Task AddUserToProjectAsync(int projectId, int userId);
     Task<bool> RemoveUserFromProjectAsync(int projectId, int userId);
+    Task<List<User>> LoadProjectUsersAsync(int projectId);
 }

@@ -1,4 +1,4 @@
-using ToDoApp.Tasks;
+﻿using ToDoApp.Tasks;
 using ToDoApp.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,10 +17,10 @@ public class ProjectsController(
     DeleteProjectCommandHandler deleteProjectCommandHandler,
     AddUserToProjectCommandHandler addUserToProjectCommandHandler,
     RemoveUserFromProjectCommandHandler removeUserFromProjectCommandHandler,
-    GetMyProjectsCommandHandler getMyProjectsCommandHandler
+    GetMyProjectsCommandHandler getMyProjectsCommandHandler,
+    GetProjectUsersCommandHandler getProjectUsersCommandHandler
     ) : ControllerBase
 {
-    [Authorize(Roles = "Admin")]
     [HttpPost("create")]
     public async Task<ActionResult<ProjectResponse>> Create([FromBody] CreateProjectCommand command)
     {
@@ -36,6 +36,10 @@ public class ProjectsController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message});
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
         }
     }
 
@@ -56,9 +60,12 @@ public class ProjectsController(
         {
             return Conflict(new { error = exception.Message});
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet("get/{id}")]
     public async Task<ActionResult<ProjectResponse>> GetById(int id)
     {
@@ -75,9 +82,12 @@ public class ProjectsController(
         {
             return Conflict(new { error = exception.Message});
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpPut("edit/{id}")]
     public async Task<ActionResult> Edit(int id, [FromBody] EditProjectCommand command)
     {
@@ -94,9 +104,12 @@ public class ProjectsController(
         {
             return Conflict(new { error = exception.Message});
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpDelete("delete/{id}")]
     public async Task<ActionResult> Delete(int id)
     {
@@ -113,9 +126,12 @@ public class ProjectsController(
         {
             return Conflict(new { error = exception.Message});
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpPost("{projectId}/users/{userId}")]
     public async Task<ActionResult> AddUserToProject(int projectId, int userId)
     {
@@ -132,9 +148,12 @@ public class ProjectsController(
         {
             return Conflict(new { error = exception.Message});
         }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpDelete("{projectId}/users/{userId}")]
     public async Task<ActionResult> RemoveUserFromProject(int projectId, int userId)
     {
@@ -150,6 +169,10 @@ public class ProjectsController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message});
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
         }
     }
 
@@ -168,6 +191,28 @@ public class ProjectsController(
         catch (InvalidOperationException exception)
         {
             return Conflict(new { error = exception.Message});
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
+        }
+    }
+
+    [HttpGet("{projectId}/users")]
+    public async Task<ActionResult<List<UserResponse>>> GetProjectUsers(int projectId)
+    {
+        try
+        {
+            var response = await getProjectUsersCommandHandler.GetProjectUsersAsync(projectId);
+            return Ok(response);
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { error = exception.Message });
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { error = exception.Message });
         }
     }
 }

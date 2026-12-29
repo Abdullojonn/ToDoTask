@@ -1,4 +1,4 @@
-using Microsoft.IdentityModel.Tokens;
+﻿using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -34,7 +34,11 @@ public class LoginUserCommandHandler(IUserStorage userStorage, Logger logger)
 
         return new LoginResponse
         {
-            Token = token
+            Token = token,
+            UserId = found.Id,
+            Name = found.Name,
+            LastName = found.LastName,
+            Role = found.Role.ToString(),
         };
     }
 
