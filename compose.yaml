@@ -1,0 +1,19 @@
+services:
+  frontend:
+    image: todotask-frontend:latest
+    ports:
+      - "5858:80"
+    depends_on:
+      - backend
+
+  backend:
+    image: todotask-backend:latest
+    ports:
+      - "4545:8080"
+    volumes:
+      - backend-data:/data
+
+volumes:
+  backend-data:
+
+
